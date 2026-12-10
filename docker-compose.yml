@@ -1,0 +1,86 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: clusterpilot-postgres
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-clusterpilot}
+      POSTGRES_USER: ${POSTGRES_USER:-clusterpilot}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-clusterpilot}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-clusterpilot} -d ${POSTGRES_DB:-clusterpilot}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    container_name: clusterpilot-redis
+    ports:
+      - "${REDIS_PORT:-6379}:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  mysql:
+    image: mysql:8.4
+    container_name: clusterpilot-mysql
+    environment:
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-clusterpilot}
+      MYSQL_USER: ${MYSQL_USER:-clusterpilot}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-clusterpilot}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-clusterpilot_root}
+    ports:
+      - "${MYSQL_PORT:-3306}:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -u${MYSQL_USER:-clusterpilot} -p${MYSQL_PASSWORD:-clusterpilot} --silent"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    profiles:
+      - mysql
+
+  opensearch:
+    image: opensearchproject/opensearch:2.15.0
+    container_name: clusterpilot-opensearch
+    environment:
+      discovery.type: single-node
+      plugins.security.disabled: "true"
+      OPENSEARCH_INITIAL_ADMIN_PASSWORD: ClusterPilot_123!
+      OPENSEARCH_JAVA_OPTS: -Xms512m -Xmx512m
+    ports:
+      - "${OPENSEARCH_PORT:-9200}:9200"
+    volumes:
+      - opensearch_data:/usr/share/opensearch/data
+    profiles:
+      - observability
+
+  prometheus:
+    image: prom/prometheus:v2.54.1
+    container_name: clusterpilot-prometheus
+    ports:
+      - "${PROMETHEUS_PORT:-9090}:9090"
+    volumes:
+      - ./ops/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus_data:/prometheus
+    profiles:
+      - observability
+
+volumes:
+  postgres_data:
+  redis_data:
+  mysql_data:
+  opensearch_data:
+  prometheus_data:

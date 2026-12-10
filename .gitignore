@@ -1,0 +1,33 @@
+# Platform repository: frontend/ and backend/ are separate git repositories
+/frontend/
+/backend/
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# Local data & logs
+*.log
+.logs/
+*.db
+*.sqlite
+*.sqlite3
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+
+# Node
+node_modules/
+dist/
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
