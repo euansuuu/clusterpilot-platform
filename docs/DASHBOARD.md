@@ -5,45 +5,45 @@
 
 ## 总览
 
-**总进度** `█░░░░░░░░░ 9%` · 5 / 54 完成
+**总进度** `█░░░░░░░░░ 11%` · 6 / 54 完成
 
 | 指标 | 数值 |
 |---|---|
 | 总任务 | 54 |
-| DONE | 5 |
+| DONE | 6 |
 | DOING | 0 |
 | REVIEW | 0 |
 | BLOCKED | 0 |
-| TODO | 49 |
+| TODO | 48 |
 
 | 波次 | 任务数 | 完成 | 进度 |
 |---|---|---|---|
-| Wave 0 · 基座 | 12 | 5 | `████░░░░░░ 42%` |
+| Wave 0 · 基座 | 12 | 6 | `█████░░░░░ 50%` |
 | Wave 1 · 接入与纳管闭环 | 13 | 0 | `░░░░░░░░░░ 0%` |
 | Wave 2 · 可观测性 | 9 | 0 | `░░░░░░░░░░ 0%` |
 | Wave 3 · 租户运营与权限 | 12 | 0 | `░░░░░░░░░░ 0%` |
 | Wave 4 · 治理与支持 | 8 | 0 | `░░░░░░░░░░ 0%` |
-| **合计** | **54** | **5** | **`█░░░░░░░░░ 9%`** |
+| **合计** | **54** | **6** | **`█░░░░░░░░░ 11%`** |
 
 ### 状态分布
 
 ```mermaid
 pie showData
     title 任务状态分布
-    "TODO" : 49
-    "DONE" : 5
+    "TODO" : 48
+    "DONE" : 6
 ```
 
 ## Wave 0 · 基座
 
-**进度** `████░░░░░░ 42%` · 5/12 完成
+**进度** `█████░░░░░ 50%` · 6/12 完成
 
 | 任务 ID | 标题 | 类型 | 仓库 | 依赖 | 状态 | 负责人 | PR |
 |---|---|---|---|---|---|---|---|
 | CP-W0-01 | Alembic 收敛，ensure_runtime_schema 退场 | BE | backend | - | DONE | euansu | #1 |
 | CP-W0-02 | 集群-租户归属与隔离模型决策 | ARCH | platform | - | DONE | euansu | ADR-0001 |
 | CP-W0-03 | 安全基线：SECRET_KEY、默认口令、凭据脱敏、keytab 权限 | BE | backend | - | DONE | euansu | #2-#6 |
-| CP-W0-04 | 统一任务模型、队列与 GET /tasks/{id} | BE | backend | W0-01 | TODO | - | - |
+| CP-W0-04 | 统一任务模型、队列与 GET /tasks/{id} | BE | backend | W0-01 | DONE | euansu | #8-#9 |
 | CP-W0-05 | OpenAPI 契约与前端类型生成 | BE+FE | backend, frontend | - | TODO | - | - |
 | CP-W0-06 | 测试基座：conftest、storage 隔离、401/403 | QA | backend | W0-03 | DONE | euansu | #7 |
 | CP-W0-07 | CI：lint / typecheck / test / audit / build | INFRA | platform | W0-05, W0-06 | TODO | - | - |

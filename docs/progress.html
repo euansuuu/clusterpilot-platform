@@ -205,29 +205,29 @@ td.mono { font-family: var(--mono); font-size: 12.5px; white-space: nowrap; }
 <main class="wrap">
 <section class="kpis" aria-label="关键指标">
 <div class="kpi kpi-total"><span class="kpi-label">总任务</span><strong class="kpi-value">54</strong></div>
-<div class="kpi kpi-done"><span class="kpi-label">DONE</span><strong class="kpi-value">5</strong></div>
+<div class="kpi kpi-done"><span class="kpi-label">DONE</span><strong class="kpi-value">6</strong></div>
 <div class="kpi kpi-doing"><span class="kpi-label">DOING</span><strong class="kpi-value">0</strong></div>
 <div class="kpi kpi-review"><span class="kpi-label">REVIEW</span><strong class="kpi-value">0</strong></div>
 <div class="kpi kpi-blocked"><span class="kpi-label">BLOCKED</span><strong class="kpi-value">0</strong></div>
-<div class="kpi kpi-todo"><span class="kpi-label">TODO</span><strong class="kpi-value">49</strong></div>
+<div class="kpi kpi-todo"><span class="kpi-label">TODO</span><strong class="kpi-value">48</strong></div>
 </section>
 <section class="card overall">
-<div class="row"><h2>总进度</h2><span class="pct">9%</span></div>
-<div class="bar" role="progressbar" aria-label="总进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="9"><span style="width: 9%"></span></div>
-<p class="muted">5 / 54 项完成 · 数据截至 2026-12-11</p>
+<div class="row"><h2>总进度</h2><span class="pct">11%</span></div>
+<div class="bar" role="progressbar" aria-label="总进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="11"><span style="width: 11%"></span></div>
+<p class="muted">6 / 54 项完成 · 数据截至 2026-12-11</p>
 </section>
 <section class="card wave">
 <div class="wave-head">
 <h2>Wave 0 · 基座</h2>
-<span class="wave-meta">12 项 · 5/12 完成 · 42%</span>
+<span class="wave-meta">12 项 · 6/12 完成 · 50%</span>
 </div>
-<div class="bar" role="progressbar" aria-label="Wave 0 · 基座 进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="42"><span style="width: 42%"></span></div>
+<div class="bar" role="progressbar" aria-label="Wave 0 · 基座 进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><span style="width: 50%"></span></div>
 <div class="chips">
-<span class="chip chip-todo">TODO 7</span>
+<span class="chip chip-todo">TODO 6</span>
 <span class="chip chip-doing dim">DOING 0</span>
 <span class="chip chip-review dim">REVIEW 0</span>
 <span class="chip chip-blocked dim">BLOCKED 0</span>
-<span class="chip chip-done">DONE 5</span>
+<span class="chip chip-done">DONE 6</span>
 </div>
 <div class="table-wrap">
 <table>
@@ -236,7 +236,7 @@ td.mono { font-family: var(--mono); font-size: 12.5px; white-space: nowrap; }
 <tr><td class="mono">CP-W0-01</td><td>Alembic 收敛，ensure_runtime_schema 退场</td><td>BE</td><td>backend</td><td class="mono">-</td><td><span class="chip chip-done">DONE</span></td><td>euansu</td><td class="mono">#1</td></tr>
 <tr><td class="mono">CP-W0-02</td><td>集群-租户归属与隔离模型决策</td><td>ARCH</td><td>platform</td><td class="mono">-</td><td><span class="chip chip-done">DONE</span></td><td>euansu</td><td class="mono">ADR-0001</td></tr>
 <tr><td class="mono">CP-W0-03</td><td>安全基线：SECRET_KEY、默认口令、凭据脱敏、keytab 权限</td><td>BE</td><td>backend</td><td class="mono">-</td><td><span class="chip chip-done">DONE</span></td><td>euansu</td><td class="mono">#2-#6</td></tr>
-<tr><td class="mono">CP-W0-04</td><td>统一任务模型、队列与 GET /tasks/{id}</td><td>BE</td><td>backend</td><td class="mono">W0-01</td><td><span class="chip chip-todo">TODO</span></td><td>-</td><td class="mono">-</td></tr>
+<tr><td class="mono">CP-W0-04</td><td>统一任务模型、队列与 GET /tasks/{id}</td><td>BE</td><td>backend</td><td class="mono">W0-01</td><td><span class="chip chip-done">DONE</span></td><td>euansu</td><td class="mono">#8-#9</td></tr>
 <tr><td class="mono">CP-W0-05</td><td>OpenAPI 契约与前端类型生成</td><td>BE+FE</td><td>backend, frontend</td><td class="mono">-</td><td><span class="chip chip-todo">TODO</span></td><td>-</td><td class="mono">-</td></tr>
 <tr><td class="mono">CP-W0-06</td><td>测试基座：conftest、storage 隔离、401/403</td><td>QA</td><td>backend</td><td class="mono">W0-03</td><td><span class="chip chip-done">DONE</span></td><td>euansu</td><td class="mono">#7</td></tr>
 <tr><td class="mono">CP-W0-07</td><td>CI：lint / typecheck / test / audit / build</td><td>INFRA</td><td>platform</td><td class="mono">W0-05, W0-06</td><td><span class="chip chip-todo">TODO</span></td><td>-</td><td class="mono">-</td></tr>
