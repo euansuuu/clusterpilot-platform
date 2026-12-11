@@ -11,10 +11,10 @@
 |---|---|
 | 总任务 | 44 |
 | DONE | 0 |
-| DOING | 0 |
+| DOING | 1 |
 | REVIEW | 0 |
 | BLOCKED | 0 |
-| TODO | 44 |
+| TODO | 43 |
 
 | 波次 | 任务数 | 完成 | 进度 |
 |---|---|---|---|
@@ -30,7 +30,8 @@
 ```mermaid
 pie showData
     title 任务状态分布
-    "TODO" : 44
+    "TODO" : 43
+    "DOING" : 1
 ```
 
 ## Wave 0 · 基座
@@ -39,7 +40,7 @@ pie showData
 
 | 任务 ID | 标题 | 类型 | 仓库 | 依赖 | 状态 | 负责人 | PR |
 |---|---|---|---|---|---|---|---|
-| CP-W0-01 | Alembic 收敛，ensure_runtime_schema 退场 | BE | backend | - | TODO | - | - |
+| CP-W0-01 | Alembic 收敛，ensure_runtime_schema 退场 | BE | backend | - | DOING | euansu | - |
 | CP-W0-02 | 集群-租户归属与隔离模型决策 | ARCH | platform | - | TODO | - | - |
 | CP-W0-03 | 安全基线：SECRET_KEY、默认口令、凭据脱敏、keytab 权限 | BE | backend | - | TODO | - | - |
 | CP-W0-04 | 统一任务模型、队列与 GET /tasks/{id} | BE | backend | W0-01 | TODO | - | - |
