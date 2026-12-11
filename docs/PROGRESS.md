@@ -38,9 +38,9 @@
 | CP-W0-03 | 安全基线：SECRET_KEY、默认口令、凭据脱敏、keytab 权限 | BE | backend | - | DONE | euansu | #2-#6 | 2026-12-11 |
 | CP-W0-04 | 统一任务模型、队列与 GET /tasks/{id} | BE | backend | W0-01 | TODO | - | - | 2026-12-11 |
 | CP-W0-05 | OpenAPI 契约与前端类型生成 | BE+FE | backend, frontend | - | TODO | - | - | 2026-12-11 |
-| CP-W0-06 | 测试基座：conftest、storage 隔离、401/403 | QA | backend | W0-03 | TODO | - | - | 2026-12-11 |
+| CP-W0-06 | 测试基座：conftest、storage 隔离、401/403 | QA | backend | W0-03 | DONE | euansu | #7 | 2026-12-11 |
 | CP-W0-07 | CI：lint / typecheck / test / audit / build | INFRA | platform | W0-05, W0-06 | TODO | - | - | 2026-12-11 |
-| CP-W0-08 | 本地联调环境与 .env 约定 | INFRA | platform | - | TODO | - | - | 2026-12-11 |
+| CP-W0-08 | 本地联调环境与 .env 约定 | INFRA | platform | - | DONE | euansu | local-development.md | 2026-12-11 |
 | CP-W0-09 | refresh token 轮换（前后端配套） | BE+FE | backend, frontend | W0-03 | TODO | - | - | 2026-12-11 |
 | CP-W0-10 | 凭据引用不透明化：keytab / krb5 / opaque ID | BE | backend | W0-03 | TODO | - | - | 2026-12-11 |
 | CP-W0-11 | 凭据存储加密：Prometheus 口令、onboarding draft | BE | backend | W0-03 | TODO | - | - | 2026-12-11 |
@@ -112,9 +112,9 @@
 
 | 波次 | 任务数 | TODO | DOING | REVIEW | BLOCKED | DONE |
 |---|---|---|---|---|---|---|
-| Wave 0 | 12 | 9 | 0 | 0 | 0 | 3 |
+| Wave 0 | 12 | 7 | 0 | 0 | 0 | 5 |
 | Wave 1 | 13 | 13 | 0 | 0 | 0 | 0 |
 | Wave 2 | 9 | 9 | 0 | 0 | 0 | 0 |
 | Wave 3 | 12 | 12 | 0 | 0 | 0 | 0 |
 | Wave 4 | 8 | 8 | 0 | 0 | 0 | 0 |
-| **合计** | **54** | **51** | **0** | **0** | **0** | **3** |
+| **合计** | **54** | **49** | **0** | **0** | **0** | **5** |
