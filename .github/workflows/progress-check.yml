@@ -1,0 +1,24 @@
+name: progress-check
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "docs/PROGRESS.md"
+      - "scripts/check_progress.py"
+      - ".github/workflows/progress-check.yml"
+  pull_request:
+    paths:
+      - "docs/PROGRESS.md"
+      - "scripts/check_progress.py"
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate progress ledger
+        run: python scripts/check_progress.py
