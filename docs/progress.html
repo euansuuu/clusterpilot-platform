@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ClusterPilot 开发进度</title>
+<style>
+:root {
+  --primary: #1f6fff;
+  --bg: #f5f8fc;
+  --card: #ffffff;
+  --text: #17233d;
+  --muted: #6b7a90;
+  --border: #e4ebf5;
+  --done: #18a058;
+  --doing: #1f6fff;
+  --review: #f59e0b;
+  --blocked: #ef4444;
+  --todo: #8d99ad;
+  --radius: 8px;
+  --shadow: 0 1px 2px rgba(23, 35, 61, 0.06), 0 4px 14px rgba(23, 35, 61, 0.05);
+  --mono: ui-monospace, SFMono-Regular, "SF Mono", Consolas, "Liberation Mono", monospace;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+}
+a { color: var(--primary); text-decoration: none; }
+a:hover { text-decoration: underline; }
+code {
+  font-family: var(--mono);
+  font-size: 0.92em;
+  background: #eef3fb;
+  color: #274168;
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+.wrap { width: min(1180px, 100% - 40px); margin: 0 auto; }
+.hero { background: var(--card); border-bottom: 1px solid var(--border); }
+.hero-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 22px 0;
+  flex-wrap: wrap;
+}
+.brand { display: flex; align-items: center; gap: 14px; }
+.mark {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius);
+  background: linear-gradient(135deg, #1f6fff, #5b93ff);
+  color: #fff;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+.brand h1 { margin: 0; font-size: 22px; line-height: 1.2; }
+.brand p { margin: 2px 0 0; color: var(--muted); font-size: 13px; }
+.repos { display: flex; gap: 8px; flex-wrap: wrap; }
+.repos a {
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-size: 12.5px;
+  color: #3b4a63;
+  background: #fbfdff;
+}
+.repos a:hover { border-color: var(--primary); color: var(--primary); text-decoration: none; }
+main { padding: 24px 0 40px; }
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.kpi {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--todo);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 12px 16px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.kpi-label { color: var(--muted); font-size: 12.5px; }
+.kpi-value { font-size: 26px; line-height: 1.15; font-variant-numeric: tabular-nums; }
+.kpi-total { border-top-color: var(--primary); }
+.kpi-done { border-top-color: var(--done); }
+.kpi-doing { border-top-color: var(--doing); }
+.kpi-review { border-top-color: var(--review); }
+.kpi-blocked { border-top-color: var(--blocked); }
+.kpi-todo { border-top-color: var(--todo); }
+.kpi-done .kpi-value { color: var(--done); }
+.kpi-doing .kpi-value { color: var(--doing); }
+.kpi-review .kpi-value { color: var(--review); }
+.kpi-blocked .kpi-value { color: var(--blocked); }
+.kpi-todo .kpi-value { color: var(--todo); }
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 18px 20px;
+  margin-bottom: 16px;
+}
+.row { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.card h2 { margin: 0; font-size: 16px; }
+.pct { font-size: 22px; font-weight: 700; color: var(--done); font-variant-numeric: tabular-nums; }
+.bar {
+  height: 10px;
+  background: #e8eef8;
+  border-radius: 999px;
+  overflow: hidden;
+  margin: 10px 0 8px;
+}
+.bar > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #1f6fff, #18a058);
+}
+.muted { color: var(--muted); margin: 0; font-size: 13px; }
+.wave-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.wave-meta { color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 14px; }
+.chip {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  padding: 1px 9px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.7;
+  white-space: nowrap;
+}
+.chip.dim { opacity: 0.45; }
+.chip-todo { color: #5f6c80; background: #f0f3f8; border-color: #d7dee9; }
+.chip-doing { color: #1259d6; background: #e9f1ff; border-color: #b9d2ff; }
+.chip-review { color: #a16207; background: #fff6e3; border-color: #fde3a7; }
+.chip-blocked { color: #c92a2a; background: #ffeded; border-color: #ffc9c9; }
+.chip-done { color: #0f7a3d; background: #e7f6ee; border-color: #b7e4ca; }
+.table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius); }
+table { width: 100%; border-collapse: collapse; min-width: 820px; }
+th, td { padding: 8px 10px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--border); }
+th {
+  background: #f7faff;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+tbody tr:last-child td { border-bottom: 0; }
+tbody tr:hover { background: #f9fbff; }
+td.mono { font-family: var(--mono); font-size: 12.5px; white-space: nowrap; }
+.footer {
+  border-top: 1px solid var(--border);
+  background: var(--card);
+  padding: 18px 0 24px;
+  color: var(--muted);
+  font-size: 12.5px;
+}
+.footer p { margin: 4px 0; }
+@media (max-width: 640px) {
+  .wrap { width: calc(100% - 24px); }
+  .brand h1 { font-size: 19px; }
+  .kpi-value { font-size: 22px; }
+  .card { padding: 14px; }
+}
+</style>
+</head>
+<body>
+<header class="hero">
+<div class="wrap hero-inner">
+<div class="brand">
+<span class="mark" aria-hidden="true">CP</span>
+<div class="brand-text">
+<h1>开发进度</h1>
+<p>由 docs/PROGRESS.md 自动生成 · 最近更新 2026-12-11</p>
+</div>
+</div>
+<nav class="repos" aria-label="仓库链接">
+<a href="https://github.com/euansuuu/clusterpilot-platform">platform</a>
+<a href="https://github.com/euansuuu/clusterpilot-backend">backend</a>
+<a href="https://github.com/euansuuu/clusterpilot-frontend">frontend</a>
+</nav>
+</div>
+</header>
+<main class="wrap">
+<section class="kpis" aria-label="关键指标">
+<div class="kpi kpi-total"><span class="kpi-label">总任务</span><strong class="kpi-value">44</strong></div>
+<div class="kpi kpi-done"><span class="kpi-label">DONE</span><strong class="kpi-value">0</strong></div>
+<div class="kpi kpi-doing"><span class="kpi-label">DOING</span><strong class="kpi-value">0</strong></div>
+<div class="kpi kpi-review"><span class="kpi-label">REVIEW</span><strong class="kpi-value">0</strong></div>
+<div class="kpi kpi-blocked"><span class="kpi-label">BLOCKED</span><strong class="kpi-value">0</strong></div>
+<div class="kpi kpi-todo"><span class="kpi-label">TODO</span><strong class="kpi-value">44</strong></div>
+</section>
+<section class="card overall">
+<div class="row"><h2>总进度</h2><span class="pct">0%</span></div>
+<div class="bar" role="progressbar" aria-label="总进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span style="width: 0%"></span></div>
+<p class="muted">0 / 44 项完成 · 数据截至 2026-12-11</p>
+</section>
+<section class="card wave">
+<div class="wave-head">
+<h2>Wave 0 · 基座</h2>
+<span class="wave-meta">8 项 · 0/8 完成 · 0%</span>
+</div>
+<div class="bar" role="progressbar" aria-label="Wave 0 · 基座 进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span style="width: 0%"></span></div>
+<div class="chips">
+<span class="chip chip-todo">TODO 8</span>
+<span class="chip chip-doing dim">DOING 0</span>
+<span class="chip chip-review dim">REVIEW 0</span>
+<span class="chip chip-blocked dim">BLOCKED 0</span>
+<span class="chip chip-done dim">DONE 0</span>
+</div>
+<div class="table-wrap">
+<table>
+<thead><tr><th scope="col">任务 ID</th><th scope="col">标题</th><th scope="col">类型</th><th scope="col">仓库</th><th scope="col">依赖</th><th scope="col">状态</th><th scope="col">负责人</th><th scope="col">PR</th></tr></thead>
+<tbody>
+<tr><td class="mono">CP-W0-01</td><td>Alembic 收敛，ensure_runtime_schema 退场</td><td>BE</td><td>backend</td><td class="mono">-</td><td><span class="chip chip-todo">TODO</span></td><td>-</td><td class="mono">-</td></tr>
+<tr><td class="mono">CP-W0-02</td><td>集群-租户归属与隔离模型决策</td><td>ARCH</td><td>platform</td><td class="mono">-</td><td><span class="chip chip-todo">TODO</span></td><td>-</td><td class="mono">-</td></tr>
+<tr><td class="mono">CP-W0-03</td><td>安全基线：SECRET_KEY、默认口令、凭据脱敏、keytab 权限</td><td>BE</td><td>backend</td><td class="mono">-</td><td><span class="chip chip-todo">TODO</span></td><td>-</td><td class="mono">-</td></tr>
+<tr><td class="mono">CP-W0-04</td><td>统一任务模型、队列与 GET /tasks/{id}</td><td>BE</td><td>backend</td><td class="mono">W0-01</td><td><span class="chip chip-todo">TODO</span></td><td>-</td><td class="mono">-</td></tr>
+<tr><td class="mono">CP-W0-05</td><td>OpenAPI 契约与前端类型生成</td><td>BE+FE</td><td>backend, frontend</td><td class="mono">-</td><td><span class="chip chip-todo">TODO</span></td><td>-</td><td class="mono">-</td></tr>
+<tr><td class="mono">CP-W0-06</td><td>测试基座：conftest、storage 隔离、401/403</td><td>QA</td><td>backend</td><td class="mono">W0-03</td><td><span class="chip chip-todo">TODO</span></td><td>-</td><td class="mono">-</td></tr>
+<tr><td class="mono">CP-W0-07</td><td>CI：lint / typecheck / test / audit / build</td><td>INFRA</td><td>platform</td><td class="mono">W0-05, W0-06</td><td><span class="chip chip-todo">TODO</span></td><td>-</td><td class="mono">-</td></tr>
+<tr><td class="mono">CP-W0-08</td><td>本地联调环境与 .env 约定</td><td>INFRA</td><td>platform</td><td class="mono">-</td><td><span class="chip chip-todo">TODO</span></td><td>-</td><td class="mono">-</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+<section class="card wave">
+<div class="wave-head">
+<h2>Wave 1 · 接入与纳管闭环</h2>
+<span class="wave-meta">13 项 · 0/13 完成 · 0%</span>
+</div>
+<div class="bar" role="progressbar" aria-label="Wave 1 · 接入与纳管闭环 进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span style="width: 0%"></span></div>
+<div class="chips">
+<span class="chip chip-todo">TODO 13</span>
+<span class="chip chip-doing dim">DOING 0</span>
+<span class="chip chip-review dim">REVIEW 0</span>
+<span class="chip chip-blocked dim">BLOCKED 0</span>
+<span class="chip chip-done dim">DONE 0</span>
+</div>
+<div class="table-wrap">
+<table>
+<thead><tr><th scope="col">任务 ID</th><th scope="col">标题</th><th scope="col">类型</th><th scope="col">仓库</th><th scope="col">依赖</th><th scope="col">状态</th><th scope="col">负责人</th><th scope="col">PR</th></tr></thead>
+<tbody>
+<tr><td class="mono">CP-W1-01</td><td>接入任务列表 API 与页面</td><td>BE+FE</td><td>backend, frontend</td><td class="mono">W0-04, W0-05</td><td><span class="chip chip-todo">TODO</span></td><td>-</td><td class="mono">-</td></tr>
+<tr><td class="mono">CP-W1-02</td><td>接入向导步骤门禁与状态机</td><td>BE</td><td>backend</td><td class="mono">W0-04</td><td><span class="chip chip-todo">TODO</span></td><td>-</td><td class="mono">-</td></tr>
+<tr><td class="mono">CP-W1-03</td><td>接入向导前端 6 步交互</td><td>FE</td><td>frontend</td><td class="mono">W0-05, W1-02</td><td><span class="chip chip-todo">TODO</span></td><td>-</td><td class="mono">-</td></tr>
+<tr><td class="mono">CP-W1-04</td><td>Kerberos 凭据上传、校验与加固</td><td>BE</td><td>backend</td><td class="mono">W0-03</td><td><span class="chip chip-todo">TODO</span></td><td>-</td><td class="mono">-</td></tr>
+<tr><td class="mono">CP-W1-05</td><td>服务发现适配器与 Hosts 解析</td><td>BE</td><td>backend</td><td class="mono">W0-04</td><td><span class="chip chip-todo">TODO</span></td><td>-</td><td class="mono">-</td></tr>
+<tr><td class="mono">CP-W1-06</td><td>连通性测试异步化</td><td>BE</td><td>backend</td><td class="mono">W0-04</td><td><span class="chip chip-todo">TODO</span></td><td>-</td><td class="mono">-</td></tr>
+<tr><td class="mono">CP-W1-07</td><td>认证与授权加固：限流、refresh 吊销、动作级权限</td><td>BE</td><td>backend</td><td class="mono">W0-04</td><td><span class="chip chip-todo">TODO</span></td><td>-</td><td class="mono">-</td></tr>
+<tr><td class="mono">CP-W1-08</td><td>集群列表/详情纳管状态与筛选</td><td>BE+FE</td><td>backend, frontend</td><td class="mono">W1-01</td><td><span class="chip chip-todo">TODO</span></td><td>-</td><td class="mono">-</td></tr>
+<tr><td class="mono">CP-W1-09</td><td>纳管操作：重新发现、同步主机、校验凭据、纳入监控</td><td>BE+FE</td><td>backend, frontend</td><td class="mono">W1-02, W1-04, W1-05, W1-06</td><td><span class="chip chip-todo">TODO</span></td><td>-</td><td class="mono">-</td></tr>
+<tr><td class="mono">CP-W1-10</td><td>集群主机与集群服务资产接口/页面</td><td>BE+FE</td><td>backend, frontend</td><td class="mono">W1-05</td><td><span class="chip chip-todo">TODO</span></td><td>-</td><td class="mono">-</td></tr>
+<tr><td class="mono">CP-W1-11</td><td>集成状态连接器健康</td><td>BE+FE</td><td>backend, frontend</td><td class="mono">W0-04</td><td><span class="chip chip-todo">TODO</span></td><td>-</td><td class="mono">-</td></tr>
+<tr><td class="mono">CP-W1-12</td><td>拆分 onboarding/service.py，service_config 只读化</td><td>BE</td><td>backend</td><td class="mono">W1-02, W1-04, W1-05, W1-06</td><td><span class="chip chip-todo">TODO</span></td><td>-</td><td class="mono">-</td></tr>
+<tr><td class="mono">CP-W1-13</td><td>接入闭环端到端冒烟</td><td>QA</td><td>platform</td><td class="mono">W1-01 ~ W1-12</td><td><span class="chip chip-todo">TODO</span></td><td>-</td><td class="mono">-</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+<section class="card wave">
+<div class="wave-head">
+<h2>Wave 2 · 可观测性</h2>
+<span class="wave-meta">9 项 · 0/9 完成 · 0%</span>
+</div>
+<div class="bar" role="progressbar" aria-label="Wave 2 · 可观测性 进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span style="width: 0%"></span></div>
+<div class="chips">
+<span class="chip chip-todo">TODO 9</span>
+<span class="chip chip-doing dim">DOING 0</span>
+<span class="chip chip-review dim">REVIEW 0</span>
+<span class="chip chip-blocked dim">BLOCKED 0</span>
+<span class="chip chip-done dim">DONE 0</span>
+</div>
+<div class="table-wrap">
+<table>
+<thead><tr><th scope="col">任务 ID</th><th scope="col">标题</th><th scope="col">类型</th><th scope="col">仓库</th><th scope="col">依赖</th><th scope="col">状态</th><th scope="col">负责人</th><th scope="col">PR</th></tr></thead>
+<tbody>
+<tr><td class="mono">CP-W2-01</td><td>集群概览聚合</td><td>BE+FE</td><td>backend, frontend</td><td class="mono">W1-10</td><td><span class="chip chip-todo">TODO</span></td><td>-</td><td class="mono">-</td></tr>
+<tr><td class="mono">CP-W2-02</td><td>资源监控</td><td>BE+FE</td><td>backend, frontend</td><td class="mono">W2-01</td><td><span class="chip chip-todo">TODO</span></td><td>-</td><td class="mono">-</td></tr>
+<tr><td class="mono">CP-W2-03</td><td>主机监控</td><td>BE+FE</td><td>backend, frontend</td><td class="mono">W2-02</td><td><span class="chip chip-todo">TODO</span></td><td>-</td><td class="mono">-</td></tr>
+<tr><td class="mono">CP-W2-04</td><td>服务监控</td><td>BE+FE</td><td>backend, frontend</td><td class="mono">W2-02</td><td><span class="chip chip-todo">TODO</span></td><td>-</td><td class="mono">-</td></tr>
+<tr><td class="mono">CP-W2-05</td><td>告警事件模型与告警中心</td><td>BE+FE</td><td>backend, frontend</td><td class="mono">W2-02</td><td><span class="chip chip-todo">TODO</span></td><td>-</td><td class="mono">-</td></tr>
+<tr><td class="mono">CP-W2-06</td><td>指标看板</td><td>BE+FE</td><td>backend, frontend</td><td class="mono">W2-02</td><td><span class="chip chip-todo">TODO</span></td><td>-</td><td class="mono">-</td></tr>
+<tr><td class="mono">CP-W2-07</td><td>作业监控（YARN RM / Spark History）</td><td>BE+FE</td><td>backend, frontend</td><td class="mono">W2-02</td><td><span class="chip chip-todo">TODO</span></td><td>-</td><td class="mono">-</td></tr>
+<tr><td class="mono">CP-W2-08</td><td>运维总览聚合</td><td>BE+FE</td><td>backend, frontend</td><td class="mono">W2-03 ~ W2-07</td><td><span class="chip chip-todo">TODO</span></td><td>-</td><td class="mono">-</td></tr>
+<tr><td class="mono">CP-W2-09</td><td>日志中心与 OpenSearch</td><td>BE+FE+INFRA</td><td>backend, frontend, platform</td><td class="mono">W2-05</td><td><span class="chip chip-todo">TODO</span></td><td>-</td><td class="mono">-</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+<section class="card wave">
+<div class="wave-head">
+<h2>Wave 3 · 租户运营与权限</h2>
+<span class="wave-meta">6 项 · 0/6 完成 · 0%</span>
+</div>
+<div class="bar" role="progressbar" aria-label="Wave 3 · 租户运营与权限 进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span style="width: 0%"></span></div>
+<div class="chips">
+<span class="chip chip-todo">TODO 6</span>
+<span class="chip chip-doing dim">DOING 0</span>
+<span class="chip chip-review dim">REVIEW 0</span>
+<span class="chip chip-blocked dim">BLOCKED 0</span>
+<span class="chip chip-done dim">DONE 0</span>
+</div>
+<div class="table-wrap">
+<table>
+<thead><tr><th scope="col">任务 ID</th><th scope="col">标题</th><th scope="col">类型</th><th scope="col">仓库</th><th scope="col">依赖</th><th scope="col">状态</th><th scope="col">负责人</th><th scope="col">PR</th></tr></thead>
+<tbody>
+<tr><td class="mono">CP-W3-01</td><td>租户模型与租户管理</td><td>BE+FE</td><td>backend, frontend</td><td class="mono">W0-02, W1-08</td><td><span class="chip chip-todo">TODO</span></td><td>-</td><td class="mono">-</td></tr>
+<tr><td class="mono">CP-W3-02</td><td>资源池与配额</td><td>BE+FE</td><td>backend, frontend</td><td class="mono">W3-01, W2-02</td><td><span class="chip chip-todo">TODO</span></td><td>-</td><td class="mono">-</td></tr>
+<tr><td class="mono">CP-W3-03</td><td>权限模型：RBAC + 数据范围</td><td>BE+FE</td><td>backend, frontend</td><td class="mono">W3-01, W1-07</td><td><span class="chip chip-todo">TODO</span></td><td>-</td><td class="mono">-</td></tr>
+<tr><td class="mono">CP-W3-04</td><td>租户开通向导</td><td>BE+FE</td><td>backend, frontend</td><td class="mono">W3-01, W3-02, W3-03</td><td><span class="chip chip-todo">TODO</span></td><td>-</td><td class="mono">-</td></tr>
+<tr><td class="mono">CP-W3-05</td><td>审批中心</td><td>BE+FE</td><td>backend, frontend</td><td class="mono">W3-02, W3-03, W3-04</td><td><span class="chip chip-todo">TODO</span></td><td>-</td><td class="mono">-</td></tr>
+<tr><td class="mono">CP-W3-06</td><td>运营总览聚合</td><td>BE+FE</td><td>backend, frontend</td><td class="mono">W3-01 ~ W3-05</td><td><span class="chip chip-todo">TODO</span></td><td>-</td><td class="mono">-</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+<section class="card wave">
+<div class="wave-head">
+<h2>Wave 4 · 治理与支持</h2>
+<span class="wave-meta">8 项 · 0/8 完成 · 0%</span>
+</div>
+<div class="bar" role="progressbar" aria-label="Wave 4 · 治理与支持 进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span style="width: 0%"></span></div>
+<div class="chips">
+<span class="chip chip-todo">TODO 8</span>
+<span class="chip chip-doing dim">DOING 0</span>
+<span class="chip chip-review dim">REVIEW 0</span>
+<span class="chip chip-blocked dim">BLOCKED 0</span>
+<span class="chip chip-done dim">DONE 0</span>
+</div>
+<div class="table-wrap">
+<table>
+<thead><tr><th scope="col">任务 ID</th><th scope="col">标题</th><th scope="col">类型</th><th scope="col">仓库</th><th scope="col">依赖</th><th scope="col">状态</th><th scope="col">负责人</th><th scope="col">PR</th></tr></thead>
+<tbody>
+<tr><td class="mono">CP-W4-01</td><td>审计日志查询与页面</td><td>BE+FE</td><td>backend, frontend</td><td class="mono">W1-07</td><td><span class="chip chip-todo">TODO</span></td><td>-</td><td class="mono">-</td></tr>
+<tr><td class="mono">CP-W4-02</td><td>系统设置：用户、角色、环境</td><td>BE+FE</td><td>backend, frontend</td><td class="mono">W3-03</td><td><span class="chip chip-todo">TODO</span></td><td>-</td><td class="mono">-</td></tr>
+<tr><td class="mono">CP-W4-03</td><td>治理：数据目录</td><td>BE+FE</td><td>backend, frontend</td><td class="mono">W3-01, W2-07</td><td><span class="chip chip-todo">TODO</span></td><td>-</td><td class="mono">-</td></tr>
+<tr><td class="mono">CP-W4-04</td><td>治理：质量规则</td><td>BE+FE</td><td>backend, frontend</td><td class="mono">W4-03</td><td><span class="chip chip-todo">TODO</span></td><td>-</td><td class="mono">-</td></tr>
+<tr><td class="mono">CP-W4-05</td><td>治理：数据血缘</td><td>BE+FE</td><td>backend, frontend</td><td class="mono">W4-03, W2-07</td><td><span class="chip chip-todo">TODO</span></td><td>-</td><td class="mono">-</td></tr>
+<tr><td class="mono">CP-W4-06</td><td>治理：成本治理</td><td>BE+FE</td><td>backend, frontend</td><td class="mono">W3-02, W2-02</td><td><span class="chip chip-todo">TODO</span></td><td>-</td><td class="mono">-</td></tr>
+<tr><td class="mono">CP-W4-07</td><td>操作手册内容与帮助入口</td><td>DOC+FE</td><td>platform, frontend</td><td class="mono">W4-01 ~ W4-06</td><td><span class="chip chip-todo">TODO</span></td><td>-</td><td class="mono">-</td></tr>
+<tr><td class="mono">CP-W4-08</td><td>生产化收尾：备份、自身监控、压测</td><td>INFRA</td><td>platform</td><td class="mono">W4-01 ~ W4-07</td><td><span class="chip chip-todo">TODO</span></td><td>-</td><td class="mono">-</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+</main>
+<footer class="footer">
+<div class="wrap">
+<p>数据来源：<code>docs/PROGRESS.md</code> · 最近更新 2026-12-11</p>
+<p>校验：<code>python scripts/check_progress.py</code> · 生成：<code>python scripts/render_progress.py</code> · 过期检查：<code>python scripts/render_progress.py --check</code></p>
+<p>ClusterPilot · 面向大数据集群的统一接入、纳管与监控运营平台</p>
+</div>
+</footer>
+</body>
+</html>

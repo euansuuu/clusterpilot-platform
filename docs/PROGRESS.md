@@ -5,6 +5,7 @@
 > 父任务只有在所有子任务合并、且联调冒烟通过后才算 `DONE`；每个 PR 必须引用任务 ID。
 > 更新方式：合并 PR 时同步本表；每周复核一次。
 > 校验：`python scripts/check_progress.py`；汇总表可用 `--fix` 自动更新。
+> 看板：`python scripts/render_progress.py` 生成 `docs/progress.html` 与 `docs/DASHBOARD.md`，请勿手改生成文件。
 
 ## 当前状态
 

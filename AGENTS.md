@@ -258,6 +258,7 @@ cd frontend; npm run lint; npm run build
 - 状态：`TODO` → `DOING` → `BLOCKED` / `REVIEW` → `DONE`。
 - 每个 PR 标题或正文必须引用任务 ID，并在合并前更新状态。
 - AI Agent 的会话上下文使用 `~/.fd-plan/<slug>/`（STATE.md、checkpoint.json、plan.md），它只用于会话连续性，不作为团队进度来源。
+- 看板 `docs/progress.html` 与 `docs/DASHBOARD.md` 由脚本生成，不手工编辑。
 
 ## 13. AI Agent 规则
 

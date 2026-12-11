@@ -22,3 +22,5 @@ jobs:
           python-version: "3.12"
       - name: Validate progress ledger
         run: python scripts/check_progress.py
+      - name: Check dashboards are up to date
+        run: python scripts/render_progress.py --check

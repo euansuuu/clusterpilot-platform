@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ClusterPilot 开发进度</title>
+<style>
+:root {
+  --primary: #1f6fff;
+  --bg: #f5f8fc;
+  --card: #ffffff;
+  --text: #17233d;
+  --muted: #6b7a90;
+  --border: #e4ebf5;
+  --done: #18a058;
+  --doing: #1f6fff;
+  --review: #f59e0b;
+  --blocked: #ef4444;
+  --todo: #8d99ad;
+  --radius: 8px;
+  --shadow: 0 1px 2px rgba(23, 35, 61, 0.06), 0 4px 14px rgba(23, 35, 61, 0.05);
+  --mono: ui-monospace, SFMono-Regular, "SF Mono", Consolas, "Liberation Mono", monospace;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+}
+a { color: var(--primary); text-decoration: none; }
+a:hover { text-decoration: underline; }
+code {
+  font-family: var(--mono);
+  font-size: 0.92em;
+  background: #eef3fb;
+  color: #274168;
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+.wrap { width: min(1180px, 100% - 40px); margin: 0 auto; }
+.hero { background: var(--card); border-bottom: 1px solid var(--border); }
+.hero-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 22px 0;
+  flex-wrap: wrap;
+}
+.brand { display: flex; align-items: center; gap: 14px; }
+.mark {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius);
+  background: linear-gradient(135deg, #1f6fff, #5b93ff);
+  color: #fff;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+.brand h1 { margin: 0; font-size: 22px; line-height: 1.2; }
+.brand p { margin: 2px 0 0; color: var(--muted); font-size: 13px; }
+.repos { display: flex; gap: 8px; flex-wrap: wrap; }
+.repos a {
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-size: 12.5px;
+  color: #3b4a63;
+  background: #fbfdff;
+}
+.repos a:hover { border-color: var(--primary); color: var(--primary); text-decoration: none; }
+main { padding: 24px 0 40px; }
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.kpi {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--todo);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 12px 16px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.kpi-label { color: var(--muted); font-size: 12.5px; }
+.kpi-value { font-size: 26px; line-height: 1.15; font-variant-numeric: tabular-nums; }
+.kpi-total { border-top-color: var(--primary); }
+.kpi-done { border-top-color: var(--done); }
+.kpi-doing { border-top-color: var(--doing); }
+.kpi-review { border-top-color: var(--review); }
+.kpi-blocked { border-top-color: var(--blocked); }
+.kpi-todo { border-top-color: var(--todo); }
+.kpi-done .kpi-value { color: var(--done); }
+.kpi-doing .kpi-value { color: var(--doing); }
+.kpi-review .kpi-value { color: var(--review); }
+.kpi-blocked .kpi-value { color: var(--blocked); }
+.kpi-todo .kpi-value { color: var(--todo); }
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 18px 20px;
+  margin-bottom: 16px;
+}
+.row { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.card h2 { margin: 0; font-size: 16px; }
+.pct { font-size: 22px; font-weight: 700; color: var(--done); font-variant-numeric: tabular-nums; }
+.bar {
+  height: 10px;
+  background: #e8eef8;
+  border-radius: 999px;
+  overflow: hidden;
+  margin: 10px 0 8px;
+}
+.bar > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #1f6fff, #18a058);
+}
+.muted { color: var(--muted); margin: 0; font-size: 13px; }
+.wave-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.wave-meta { color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 14px; }
+.chip {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  padding: 1px 9px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.7;
+  white-space: nowrap;
+}
+.chip.dim { opacity: 0.45; }
+.chip-todo { color: #5f6c80; background: #f0f3f8; border-color: #d7dee9; }
+.chip-doing { color: #1259d6; background: #e9f1ff; border-color: #b9d2ff; }
+.chip-review { color: #a16207; background: #fff6e3; border-color: #fde3a7; }
+.chip-blocked { color: #c92a2a; background: #ffeded; border-color: #ffc9c9; }
+.chip-done { color: #0f7a3d; background: #e7f6ee; border-color: #b7e4ca; }
+.table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius); }
+table { width: 100%; border-collapse: collapse; min-width: 820px; }
+th, td { padding: 8px 10px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--border); }
+th {
+  background: #f7faff;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+tbody tr:last-child td { border-bottom: 0; }
+tbody tr:hover { background: #f9fbff; }
+td.mono { font-family: var(--mono); font-size: 12.5px; white-space: nowrap; }
+.footer {
+  border-top: 1px solid var(--border);
+  background: var(--card);
+  padding: 18px 0 24px;
+  color: var(--muted);
+  font-size: 12.5px;
+}
+.footer p { margin: 4px 0; }
+@media (max-width: 640px) {
+  .wrap { width: calc(100% - 24px); }
+  .brand h1 { font-size: 19px; }
+  .kpi-value { font-size: 22px; }
+  .card { padding: 14px; }
+}
+.landing { min-height: 100vh; display: grid; place-items: center; padding: 40px 0; }
+.landing-card { max-width: 560px; width: 100%; margin: 0; padding: 40px 32px; text-align: center; }
+.landing-card .mark { width: 56px; height: 56px; margin: 0 auto 18px; font-size: 18px; }
+.landing-card h1 { margin: 0 0 8px; font-size: 26px; }
+.landing-card .lead { margin: 0 0 22px; }
+.cta {
+  display: inline-block;
+  background: var(--primary);
+  color: #fff;
+  border-radius: var(--radius);
+  padding: 10px 22px;
+  font-weight: 600;
+}
+.cta:hover { background: #1857d6; text-decoration: none; }
+.landing-card .note { margin: 18px 0 0; font-size: 12.5px; }
+
+</style>
+</head>
+<body>
+<main class="landing wrap">
+<section class="card landing-card">
+<span class="mark" aria-hidden="true">CP</span>
+<h1>ClusterPilot 开发进度</h1>
+<p class="lead muted">面向大数据集群的统一接入、纳管与监控运营平台 · 开发进度入口</p>
+<a class="cta" href="progress.html">查看看板 →</a>
+<p class="note muted">由 docs/PROGRESS.md 自动生成</p>
+</section>
+</main>
+</body>
+</html>
