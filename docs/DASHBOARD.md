@@ -5,49 +5,53 @@
 
 ## 总览
 
-**总进度** `░░░░░░░░░░ 4%` · 2 / 50 完成
+**总进度** `█░░░░░░░░░ 6%` · 3 / 54 完成
 
 | 指标 | 数值 |
 |---|---|
-| 总任务 | 50 |
-| DONE | 2 |
+| 总任务 | 54 |
+| DONE | 3 |
 | DOING | 0 |
 | REVIEW | 0 |
 | BLOCKED | 0 |
-| TODO | 48 |
+| TODO | 51 |
 
 | 波次 | 任务数 | 完成 | 进度 |
 |---|---|---|---|
-| Wave 0 · 基座 | 8 | 2 | `██░░░░░░░░ 25%` |
+| Wave 0 · 基座 | 12 | 3 | `██░░░░░░░░ 25%` |
 | Wave 1 · 接入与纳管闭环 | 13 | 0 | `░░░░░░░░░░ 0%` |
 | Wave 2 · 可观测性 | 9 | 0 | `░░░░░░░░░░ 0%` |
 | Wave 3 · 租户运营与权限 | 12 | 0 | `░░░░░░░░░░ 0%` |
 | Wave 4 · 治理与支持 | 8 | 0 | `░░░░░░░░░░ 0%` |
-| **合计** | **50** | **2** | **`░░░░░░░░░░ 4%`** |
+| **合计** | **54** | **3** | **`█░░░░░░░░░ 6%`** |
 
 ### 状态分布
 
 ```mermaid
 pie showData
     title 任务状态分布
-    "TODO" : 48
-    "DONE" : 2
+    "TODO" : 51
+    "DONE" : 3
 ```
 
 ## Wave 0 · 基座
 
-**进度** `██░░░░░░░░ 25%` · 2/8 完成
+**进度** `██░░░░░░░░ 25%` · 3/12 完成
 
 | 任务 ID | 标题 | 类型 | 仓库 | 依赖 | 状态 | 负责人 | PR |
 |---|---|---|---|---|---|---|---|
 | CP-W0-01 | Alembic 收敛，ensure_runtime_schema 退场 | BE | backend | - | DONE | euansu | #1 |
 | CP-W0-02 | 集群-租户归属与隔离模型决策 | ARCH | platform | - | DONE | euansu | ADR-0001 |
-| CP-W0-03 | 安全基线：SECRET_KEY、默认口令、凭据脱敏、keytab 权限 | BE | backend | - | TODO | - | - |
+| CP-W0-03 | 安全基线：SECRET_KEY、默认口令、凭据脱敏、keytab 权限 | BE | backend | - | DONE | euansu | #2-#6 |
 | CP-W0-04 | 统一任务模型、队列与 GET /tasks/{id} | BE | backend | W0-01 | TODO | - | - |
 | CP-W0-05 | OpenAPI 契约与前端类型生成 | BE+FE | backend, frontend | - | TODO | - | - |
 | CP-W0-06 | 测试基座：conftest、storage 隔离、401/403 | QA | backend | W0-03 | TODO | - | - |
 | CP-W0-07 | CI：lint / typecheck / test / audit / build | INFRA | platform | W0-05, W0-06 | TODO | - | - |
 | CP-W0-08 | 本地联调环境与 .env 约定 | INFRA | platform | - | TODO | - | - |
+| CP-W0-09 | refresh token 轮换（前后端配套） | BE+FE | backend, frontend | W0-03 | TODO | - | - |
+| CP-W0-10 | 凭据引用不透明化：keytab / krb5 / opaque ID | BE | backend | W0-03 | TODO | - | - |
+| CP-W0-11 | 凭据存储加密：Prometheus 口令、onboarding draft | BE | backend | W0-03 | TODO | - | - |
+| CP-W0-12 | SSRF 覆盖扩展与 DNS rebinding 防护 | BE | backend | W0-03 | TODO | - | - |
 
 ## Wave 1 · 接入与纳管闭环
 
