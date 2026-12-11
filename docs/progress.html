@@ -204,36 +204,36 @@ td.mono { font-family: var(--mono); font-size: 12.5px; white-space: nowrap; }
 </header>
 <main class="wrap">
 <section class="kpis" aria-label="关键指标">
-<div class="kpi kpi-total"><span class="kpi-label">总任务</span><strong class="kpi-value">49</strong></div>
-<div class="kpi kpi-done"><span class="kpi-label">DONE</span><strong class="kpi-value">1</strong></div>
-<div class="kpi kpi-doing"><span class="kpi-label">DOING</span><strong class="kpi-value">1</strong></div>
+<div class="kpi kpi-total"><span class="kpi-label">总任务</span><strong class="kpi-value">50</strong></div>
+<div class="kpi kpi-done"><span class="kpi-label">DONE</span><strong class="kpi-value">2</strong></div>
+<div class="kpi kpi-doing"><span class="kpi-label">DOING</span><strong class="kpi-value">0</strong></div>
 <div class="kpi kpi-review"><span class="kpi-label">REVIEW</span><strong class="kpi-value">0</strong></div>
 <div class="kpi kpi-blocked"><span class="kpi-label">BLOCKED</span><strong class="kpi-value">0</strong></div>
-<div class="kpi kpi-todo"><span class="kpi-label">TODO</span><strong class="kpi-value">47</strong></div>
+<div class="kpi kpi-todo"><span class="kpi-label">TODO</span><strong class="kpi-value">48</strong></div>
 </section>
 <section class="card overall">
-<div class="row"><h2>总进度</h2><span class="pct">2%</span></div>
-<div class="bar" role="progressbar" aria-label="总进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="2"><span style="width: 2%"></span></div>
-<p class="muted">1 / 49 项完成 · 数据截至 2026-12-11</p>
+<div class="row"><h2>总进度</h2><span class="pct">4%</span></div>
+<div class="bar" role="progressbar" aria-label="总进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="4"><span style="width: 4%"></span></div>
+<p class="muted">2 / 50 项完成 · 数据截至 2026-12-11</p>
 </section>
 <section class="card wave">
 <div class="wave-head">
 <h2>Wave 0 · 基座</h2>
-<span class="wave-meta">8 项 · 1/8 完成 · 12%</span>
+<span class="wave-meta">8 项 · 2/8 完成 · 25%</span>
 </div>
-<div class="bar" role="progressbar" aria-label="Wave 0 · 基座 进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="12"><span style="width: 12%"></span></div>
+<div class="bar" role="progressbar" aria-label="Wave 0 · 基座 进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="25"><span style="width: 25%"></span></div>
 <div class="chips">
 <span class="chip chip-todo">TODO 6</span>
-<span class="chip chip-doing">DOING 1</span>
+<span class="chip chip-doing dim">DOING 0</span>
 <span class="chip chip-review dim">REVIEW 0</span>
 <span class="chip chip-blocked dim">BLOCKED 0</span>
-<span class="chip chip-done">DONE 1</span>
+<span class="chip chip-done">DONE 2</span>
 </div>
 <div class="table-wrap">
 <table>
 <thead><tr><th scope="col">任务 ID</th><th scope="col">标题</th><th scope="col">类型</th><th scope="col">仓库</th><th scope="col">依赖</th><th scope="col">状态</th><th scope="col">负责人</th><th scope="col">PR</th></tr></thead>
 <tbody>
-<tr><td class="mono">CP-W0-01</td><td>Alembic 收敛，ensure_runtime_schema 退场</td><td>BE</td><td>backend</td><td class="mono">-</td><td><span class="chip chip-doing">DOING</span></td><td>euansu</td><td class="mono">-</td></tr>
+<tr><td class="mono">CP-W0-01</td><td>Alembic 收敛，ensure_runtime_schema 退场</td><td>BE</td><td>backend</td><td class="mono">-</td><td><span class="chip chip-done">DONE</span></td><td>euansu</td><td class="mono">#1</td></tr>
 <tr><td class="mono">CP-W0-02</td><td>集群-租户归属与隔离模型决策</td><td>ARCH</td><td>platform</td><td class="mono">-</td><td><span class="chip chip-done">DONE</span></td><td>euansu</td><td class="mono">ADR-0001</td></tr>
 <tr><td class="mono">CP-W0-03</td><td>安全基线：SECRET_KEY、默认口令、凭据脱敏、keytab 权限</td><td>BE</td><td>backend</td><td class="mono">-</td><td><span class="chip chip-todo">TODO</span></td><td>-</td><td class="mono">-</td></tr>
 <tr><td class="mono">CP-W0-04</td><td>统一任务模型、队列与 GET /tasks/{id}</td><td>BE</td><td>backend</td><td class="mono">W0-01</td><td><span class="chip chip-todo">TODO</span></td><td>-</td><td class="mono">-</td></tr>
@@ -312,11 +312,11 @@ td.mono { font-family: var(--mono); font-size: 12.5px; white-space: nowrap; }
 <section class="card wave">
 <div class="wave-head">
 <h2>Wave 3 · 租户运营与权限</h2>
-<span class="wave-meta">11 项 · 0/11 完成 · 0%</span>
+<span class="wave-meta">12 项 · 0/12 完成 · 0%</span>
 </div>
 <div class="bar" role="progressbar" aria-label="Wave 3 · 租户运营与权限 进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span style="width: 0%"></span></div>
 <div class="chips">
-<span class="chip chip-todo">TODO 11</span>
+<span class="chip chip-todo">TODO 12</span>
 <span class="chip chip-doing dim">DOING 0</span>
 <span class="chip chip-review dim">REVIEW 0</span>
 <span class="chip chip-blocked dim">BLOCKED 0</span>
@@ -336,7 +336,8 @@ td.mono { font-family: var(--mono); font-size: 12.5px; white-space: nowrap; }
 <tr><td class="mono">CP-W3-08</td><td>Ranger 写入：策略与角色（经审批）</td><td>BE</td><td>backend</td><td class="mono">W3-07, W3-09</td><td><span class="chip chip-todo">TODO</span></td><td>-</td><td class="mono">-</td></tr>
 <tr><td class="mono">CP-W3-09</td><td>租户开通执行器：审批→任务→适配器→回滚</td><td>BE</td><td>backend</td><td class="mono">W3-04, W3-05</td><td><span class="chip chip-todo">TODO</span></td><td>-</td><td class="mono">-</td></tr>
 <tr><td class="mono">CP-W3-10</td><td>集群侧租户适配器：HDFS/Hive/HBase/Doris/Linux</td><td>BE</td><td>backend</td><td class="mono">W3-09</td><td><span class="chip chip-todo">TODO</span></td><td>-</td><td class="mono">-</td></tr>
-<tr><td class="mono">CP-W3-11</td><td>YARN 队列分配与创建（待定）</td><td>BE</td><td>backend</td><td class="mono">W3-09</td><td><span class="chip chip-todo">TODO</span></td><td>-</td><td class="mono">-</td></tr>
+<tr><td class="mono">CP-W3-11</td><td>YARN 队列分配与创建（兼容两种模式）</td><td>BE</td><td>backend</td><td class="mono">W3-09</td><td><span class="chip chip-todo">TODO</span></td><td>-</td><td class="mono">-</td></tr>
+<tr><td class="mono">CP-W3-12</td><td>租户开通执行通道：Agent/SSH、最小权限与审计</td><td>INFRA</td><td>backend, platform</td><td class="mono">W3-09</td><td><span class="chip chip-todo">TODO</span></td><td>-</td><td class="mono">-</td></tr>
 </tbody>
 </table>
 </div>

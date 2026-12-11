@@ -33,7 +33,7 @@
 
 | 任务 ID | 标题 | 类型 | 仓库 | 依赖 | 状态 | 负责人 | PR | 更新日期 |
 |---|---|---|---|---|---|---|---|---|
-| CP-W0-01 | Alembic 收敛，ensure_runtime_schema 退场 | BE | backend | - | DOING | euansu | - | 2026-12-11 |
+| CP-W0-01 | Alembic 收敛，ensure_runtime_schema 退场 | BE | backend | - | DONE | euansu | #1 | 2026-12-11 |
 | CP-W0-02 | 集群-租户归属与隔离模型决策 | ARCH | platform | - | DONE | euansu | ADR-0001 | 2026-12-11 |
 | CP-W0-03 | 安全基线：SECRET_KEY、默认口令、凭据脱敏、keytab 权限 | BE | backend | - | TODO | - | - | 2026-12-11 |
 | CP-W0-04 | 统一任务模型、队列与 GET /tasks/{id} | BE | backend | W0-01 | TODO | - | - | 2026-12-11 |
@@ -88,7 +88,8 @@
 | CP-W3-08 | Ranger 写入：策略与角色（经审批） | BE | backend | W3-07, W3-09 | TODO | - | - | 2026-12-11 |
 | CP-W3-09 | 租户开通执行器：审批→任务→适配器→回滚 | BE | backend | W3-04, W3-05 | TODO | - | - | 2026-12-11 |
 | CP-W3-10 | 集群侧租户适配器：HDFS/Hive/HBase/Doris/Linux | BE | backend | W3-09 | TODO | - | - | 2026-12-11 |
-| CP-W3-11 | YARN 队列分配与创建（待定） | BE | backend | W3-09 | TODO | - | - | 2026-12-11 |
+| CP-W3-11 | YARN 队列分配与创建（兼容两种模式） | BE | backend | W3-09 | TODO | - | - | 2026-12-11 |
+| CP-W3-12 | 租户开通执行通道：Agent/SSH、最小权限与审计 | INFRA | backend, platform | W3-09 | TODO | - | - | 2026-12-11 |
 
 ## Wave 4 · 治理与支持
 
@@ -107,9 +108,9 @@
 
 | 波次 | 任务数 | TODO | DOING | REVIEW | BLOCKED | DONE |
 |---|---|---|---|---|---|---|
-| Wave 0 | 8 | 6 | 1 | 0 | 0 | 1 |
+| Wave 0 | 8 | 6 | 0 | 0 | 0 | 2 |
 | Wave 1 | 13 | 13 | 0 | 0 | 0 | 0 |
 | Wave 2 | 9 | 9 | 0 | 0 | 0 | 0 |
-| Wave 3 | 11 | 11 | 0 | 0 | 0 | 0 |
+| Wave 3 | 12 | 12 | 0 | 0 | 0 | 0 |
 | Wave 4 | 8 | 8 | 0 | 0 | 0 | 0 |
-| **合计** | **49** | **47** | **1** | **0** | **0** | **1** |
+| **合计** | **50** | **48** | **0** | **0** | **0** | **2** |
