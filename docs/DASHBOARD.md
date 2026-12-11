@@ -5,43 +5,44 @@
 
 ## 总览
 
-**总进度** `░░░░░░░░░░ 0%` · 0 / 44 完成
+**总进度** `░░░░░░░░░░ 2%` · 1 / 49 完成
 
 | 指标 | 数值 |
 |---|---|
-| 总任务 | 44 |
-| DONE | 0 |
+| 总任务 | 49 |
+| DONE | 1 |
 | DOING | 1 |
 | REVIEW | 0 |
 | BLOCKED | 0 |
-| TODO | 43 |
+| TODO | 47 |
 
 | 波次 | 任务数 | 完成 | 进度 |
 |---|---|---|---|
-| Wave 0 · 基座 | 8 | 0 | `░░░░░░░░░░ 0%` |
+| Wave 0 · 基座 | 8 | 1 | `█░░░░░░░░░ 12%` |
 | Wave 1 · 接入与纳管闭环 | 13 | 0 | `░░░░░░░░░░ 0%` |
 | Wave 2 · 可观测性 | 9 | 0 | `░░░░░░░░░░ 0%` |
-| Wave 3 · 租户运营与权限 | 6 | 0 | `░░░░░░░░░░ 0%` |
+| Wave 3 · 租户运营与权限 | 11 | 0 | `░░░░░░░░░░ 0%` |
 | Wave 4 · 治理与支持 | 8 | 0 | `░░░░░░░░░░ 0%` |
-| **合计** | **44** | **0** | **`░░░░░░░░░░ 0%`** |
+| **合计** | **49** | **1** | **`░░░░░░░░░░ 2%`** |
 
 ### 状态分布
 
 ```mermaid
 pie showData
     title 任务状态分布
-    "TODO" : 43
+    "TODO" : 47
     "DOING" : 1
+    "DONE" : 1
 ```
 
 ## Wave 0 · 基座
 
-**进度** `░░░░░░░░░░ 0%` · 0/8 完成
+**进度** `█░░░░░░░░░ 12%` · 1/8 完成
 
 | 任务 ID | 标题 | 类型 | 仓库 | 依赖 | 状态 | 负责人 | PR |
 |---|---|---|---|---|---|---|---|
 | CP-W0-01 | Alembic 收敛，ensure_runtime_schema 退场 | BE | backend | - | DOING | euansu | - |
-| CP-W0-02 | 集群-租户归属与隔离模型决策 | ARCH | platform | - | TODO | - | - |
+| CP-W0-02 | 集群-租户归属与隔离模型决策 | ARCH | platform | - | DONE | euansu | ADR-0001 |
 | CP-W0-03 | 安全基线：SECRET_KEY、默认口令、凭据脱敏、keytab 权限 | BE | backend | - | TODO | - | - |
 | CP-W0-04 | 统一任务模型、队列与 GET /tasks/{id} | BE | backend | W0-01 | TODO | - | - |
 | CP-W0-05 | OpenAPI 契约与前端类型生成 | BE+FE | backend, frontend | - | TODO | - | - |
@@ -87,7 +88,7 @@ pie showData
 
 ## Wave 3 · 租户运营与权限
 
-**进度** `░░░░░░░░░░ 0%` · 0/6 完成
+**进度** `░░░░░░░░░░ 0%` · 0/11 完成
 
 | 任务 ID | 标题 | 类型 | 仓库 | 依赖 | 状态 | 负责人 | PR |
 |---|---|---|---|---|---|---|---|
@@ -97,6 +98,11 @@ pie showData
 | CP-W3-04 | 租户开通向导 | BE+FE | backend, frontend | W3-01, W3-02, W3-03 | TODO | - | - |
 | CP-W3-05 | 审批中心 | BE+FE | backend, frontend | W3-02, W3-03, W3-04 | TODO | - | - |
 | CP-W3-06 | 运营总览聚合 | BE+FE | backend, frontend | W3-01 ~ W3-05 | TODO | - | - |
+| CP-W3-07 | Ranger 集成（只读）：策略、角色、审计 | BE+FE | backend, frontend | W3-03 | TODO | - | - |
+| CP-W3-08 | Ranger 写入：策略与角色（经审批） | BE | backend | W3-07, W3-09 | TODO | - | - |
+| CP-W3-09 | 租户开通执行器：审批→任务→适配器→回滚 | BE | backend | W3-04, W3-05 | TODO | - | - |
+| CP-W3-10 | 集群侧租户适配器：HDFS/Hive/HBase/Doris/Linux | BE | backend | W3-09 | TODO | - | - |
+| CP-W3-11 | YARN 队列分配与创建（待定） | BE | backend | W3-09 | TODO | - | - |
 
 ## Wave 4 · 治理与支持
 
